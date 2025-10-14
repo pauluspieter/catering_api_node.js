@@ -1,0 +1,4 @@
+services:
+  dev:
+    image: node:24.10.0-slim
+    
