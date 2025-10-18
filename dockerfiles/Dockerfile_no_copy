@@ -1,0 +1,47 @@
+FROM alpine:3.22.2
+
+RUN apk update && apk add --no-cache openssh-server \
+    && mkdir -p /var/run/sshd \
+    && mkdir -p /root/.ssh
+
+RUN mkdir -p /var/run/sshd
+
+# COPY ./sshd_config_to_copy /etc/ssh/sshd_config
+RUN sed -i '/#PermitRootLogin prohibit-password/c\PermitRootLogin yes' /etc/ssh/sshd_config
+RUN sed -i '/#PasswordAuthentication yes/c\PasswordAuthentication yes' /etc/ssh/sshd_config
+
+RUN ssh-keygen -A
+RUN chmod 600 /etc/ssh/ssh_host_*_key
+
+RUN echo "root:r4nu3lok" | chpasswd
+
+# ARG USERNAME=pieter
+# ARG USERPASW=r4nu3lok
+
+# RUN adduser -D $USERNAME && echo "$USERNAME:$USERPASW" | chpasswd
+# RUN adduser $USERNAME wheel
+
+# RUN mkdir -p /home/$USERNAME/.ssh
+# RUN mkdir -p /root/.ssh
+
+# COPY ./authorized_keys /home/$USERNAME/.ssh/authorized_keys
+
+# RUN chmod 700 /home/$USERNAME/.ssh
+# RUN chmod 600 /home/$USERNAME/.ssh/authorized_keys
+
+# COPY ./authorized_keys /root/.ssh/authorized_keys
+
+# RUN chmod 700 /root/.ssh
+# RUN chmod 600 /root/.ssh/authorized_keys
+
+# RUN chmod -R go= /home/$USERNAME/.ssh
+# RUN chmod -R go= /root/.ssh
+
+# RUN mkdir -p /home/$USERNAME/projects
+# WORKDIR /home/$USERNAME/projects
+
+EXPOSE 22
+
+CMD ["/usr/sbin/sshd", "-D"]
+
+# docker build -t nodev:1.0 .

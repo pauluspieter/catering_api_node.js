@@ -1,0 +1,147 @@
+su -c poweroff
+doas poweroff
+doas reboot
+
+================================================================
+
+doas apk update
+doas apk add vim vim-doc vim-tutor
+apk info | grep openssh
+doas rc-service sshd status
+mkdir -p ~/.ssh
+echo "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIJ2xkeM7iCSxHwSDOwnw9HLDLAzw58pNQv4TrPSJt/+2 pauluspieter@github/129911573 # ssh-import-id gh:pauluspieter" >> ~/.ssh/authorized_keys
+echo "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIIFgHhsBXFIJcO0nQa4Gm7i8ZkO8qFYqUqv0cBq23xrt pauluspieter@github/132977202 # ssh-import-id gh:pauluspieter" >> ~/.ssh/authorized_keys
+chmod -R go= ~/.ssh
+doas vi /etc/ssh/sshd_config
+	PubkeyAuthentication yes
+	PasswordAuthentication no
+	PermitRootLogin no
+doas rc-service sshd restart
+	docker --version
+	apk add docker
+doas vi /etc/apk/repositories 
+	# uncomment repositories
+# doas apk add docker
+doas apk --no-cache add docker docker-cli docker-cli-compose
+doas service docker start
+doas docker images
+doas apk add shadow
+doas gpasswd -a $USER docker
+docker images
+doas apk add cifs-utils
+vi ~/.laptop_mama_credentials
+	username=pieali
+	password=r4nu3lok
+doas vi /etc/fstab
+	//laptop-mama.ranuel.co.id/catering /home/pieter/projects/catering cifs credentials=/home/pieter/.laptop_mama_credentials,iocharset=utf8,uid=1000,gid=1000,noperm,_netdev 0 0
+	# _netdev: This is an important option that tells the system to only attempt mounting after the network is up.
+doas mount -a
+doas rc-update add docker boot
+doas rc-update add netmount boot
+
+================================================================
+
+ls -al ~/.ssh
+poweroff
+sudo poweroff
+su poweroff
+su -c poweroff
+apk info | grep openssh
+rc-service sshd status
+ls -la
+mkdir -p ~/.ssh
+ls -la
+echo "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIJ2xkeM7iCSxHwSDOwnw9HLDLAzw58pNQv4TrPSJt/+2 pauluspieter@github/129911573 # ssh-import-id gh:pauluspieter" >> ~/.ssh/authorized_keys
+echo "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIIFgHhsBXFIJcO0nQa4Gm7i8ZkO8qFYqUqv0cBq23xrt pauluspieter@github/132977202 # ssh-import-id gh:pauluspieter" >> ~/.ssh/authorized_keys
+chmod -R go= ~/.ssh
+cat .ash_history 
+cat /etc/ssh/sshd_config
+su -c vi /etc/ssh/sshd_config
+apk update
+su -c apk update
+doas apk update
+doas apk add vim vim-doc vim-tutor
+which vim
+vim --version
+su -c vi /etc/ssh/sshd_config
+vi /etc/ssh/sshd_config
+doas vi /etc/ssh/sshd_config
+rc-service sshd restart
+rc-service sshd start
+rc-service sshd restart
+rc-service sshd stop
+doas rc-service sshd restart
+doas poweroff
+docker --version
+apk add docker
+doas apk add docker
+doas vi /etc/apk/repositories 
+doas apk add docker
+service docker start
+service docker status
+doas service docker start
+docker images
+doas docker images
+echo $USER
+doas gpasswd -a $USER docker
+addgroup $USER docker
+doas addgroup $USER docker
+docker images
+doas reboot
+docker images
+doas service docker start
+docker images
+doas docker images
+apk add shadow
+doas apk add shadow
+doas gpasswd -a $USER docker
+docker images
+scp .ash_history alpine_bash_history.txt
+ls
+rm alpine_bash_history.txt 
+scp .ash_history alpipwdne_bash_history.txt
+ls
+rm alpipwdne_bash_history.txt 
+ls
+pwd
+doas apk add cifs-utils
+mkdir /projects
+pwd
+mkdir projects
+cd projects/
+mkdir node.js
+cd node.js/
+mkdir catering
+cd catering/
+vi /etc/fstab
+vi ~/.laptop_mama_credentials
+vi /etc/fstab
+doas vi /etc/fstab
+mount -a
+doas mount -a
+ls
+doas reboot
+docker images
+rc-update add docker boot
+doas rc-update add docker boot
+doas reboot
+docker images
+ls projects/node.js/catering/
+doas /etc/fstab
+doas vi /etc/fstab
+cd projects/node.js/catering/
+pwd
+cat /etc/fstab
+ping laptop-mama.ranuel.co.id
+doas reboot
+ls projects/node.js/catering/
+ls projects/node.js/
+cat /etc/fstab
+ls /home/pieter/projects/node.js/catering
+doas vi /etc/fstab
+doas mount -a
+ls projects/node.js/catering/
+rc-update add netmount boot
+doas rc-update add netmount boot
+cd projects/node.js/catering/
+cp ~/.ash_history bash_history,txt 

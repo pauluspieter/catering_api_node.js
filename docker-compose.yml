@@ -1,4 +1,12 @@
 services:
   dev:
-    image: node:24.10.0-slim
-    
+    # image: alpine:3.22.2
+    image: nodev:1.0
+    volumes:
+      - .:/usr/src/app
+    ports:
+      - 222:22
+      - 1337:1337
+
+# apk add nodejs-lts npm yarn
+

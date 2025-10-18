@@ -1,0 +1,10 @@
+###
+GET http://192.168.99.64:1337
+###
+POST http://192.168.99.64:1337
+Content-Type: application/json
+
+{
+    "name": "Pieter",
+    "location": "Aurora"
+}

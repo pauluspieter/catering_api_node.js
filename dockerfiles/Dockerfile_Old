@@ -1,0 +1,64 @@
+# FROM node:24.10.0-slim
+FROM alpine:3.22.2
+
+# RUN apk add --no-cache openssh-server
+
+RUN apk update && apk add openssh-server \
+    && mkdir -p /var/run/sshd \
+    && mkdir -p /root/.ssh
+
+# Create necessary directory for sshd
+RUN mkdir -p /var/run/sshd
+
+COPY sshd_config_to_copy /etc/ssh/sshd_config
+
+RUN ssh-keygen -A
+RUN chmod 600 /etc/ssh/ssh_host_*_key
+
+# RUN echo "root:r4nu3lok" | chpasswd
+
+# Define build arguments for username and password (optional, but recommended for flexibility)
+ARG USERNAME=pieter
+ARG USERPASW=r4nu3lok
+
+# Create the user and set the password
+RUN adduser -D $USERNAME && echo "$USERNAME:$USERPASW" | chpasswd
+RUN adduser $USERNAME wheel
+
+# Switch to the newly created user for subsequent commands (optional, but good practice for security)
+USER $USERNAME
+
+# Further instructions for your application
+# For example:
+WORKDIR /home/$USERNAME
+# COPY . .
+
+# RUN mkdir -p ~/.ssh
+RUN mkdir -p /home/$USERNAME/.ssh
+RUN echo "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIJ2xkeM7iCSxHwSDOwnw9HLDLAzw58pNQv4TrPSJt/+2 pauluspieter@github/129911573 # ssh-import-id gh:pauluspieter" >> ~/.ssh/authorized_keys
+RUN echo "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIIFgHhsBXFIJcO0nQa4Gm7i8ZkO8qFYqUqv0cBq23xrt pauluspieter@github/132977202 # ssh-import-id gh:pauluspieter" >> ~/.ssh/authorized_keys
+# RUN chmod -R go= ~/.ssh
+RUN chmod -R go= /home/$USERNAME/.ssh
+
+RUN mkdir -p /home/$USERNAME/projects
+
+WORKDIR /home/$USERNAME/projects
+
+# WORKDIR /usr/src/app
+
+# Optional: Add a user and set a password (for password-based authentication)
+# RUN adduser -D myuser && echo "myuser:mypassword" | chpasswd
+
+# Optional: Copy SSH public keys for key-based authentication
+# COPY id_rsa.pub /home/myuser/.ssh/authorized_keys
+# RUN chown -R myuser:myuser /home/myuser/.ssh && chmod 700 /home/myuser/.ssh && chmod 600 /home/myuser/.ssh/authorized_keys
+
+# Expose the SSH port
+EXPOSE 22
+
+# Start sshd in the foreground
+CMD ["/usr/sbin/sshd", "-D"]
+
+# EXPOSE 3000
+
+# docker build -t nodev:1.0 .
